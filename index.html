@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05060f">
+    <meta name="description" content="Neon Breakout — a colorful, polished arcade brick-breaker game.">
+    <title>Neon Breakout — Arcade Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient animated page backdrop -->
+    <div class="bg-scene" aria-hidden="true">
+        <div class="bg-orb bg-orb--one"></div>
+        <div class="bg-orb bg-orb--two"></div>
+        <div class="bg-orb bg-orb--three"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <main class="game-container">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <span class="tile tile--pink"></span>
+                    <span class="tile tile--amber"></span>
+                    <span class="tile tile--cyan"></span>
+                    <span class="tile tile--violet"></span>
+                </div>
+                <div class="brand-copy">
+                    <p class="brand-kicker"><span class="pulse-dot"></span>Neon Arcade</p>
+                    <h1 class="game-title">Breakout</h1>
+                </div>
+            </div>
+
+            <div class="score-board" aria-label="Game statistics">
+                <div class="score-item stat-card stat-score">
+                    <span class="score-label stat-label">Score</span>
+                    <span id="score" class="score-value stat-value">0</span>
+                </div>
+                <div class="score-item stat-card">
+                    <span class="score-label stat-label">Level</span>
+                    <span id="level" class="score-value stat-value">1</span>
+                </div>
+                <div class="score-item stat-card">
+                    <span class="score-label stat-label">Lives</span>
+                    <span id="lives" class="score-value stat-value lives-value">❤️❤️❤️</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="canvas-shell" aria-label="Breakout game board">
+            <canvas id="gameCanvas" width="800" height="600" role="img" aria-label="Breakout playfield. Move your mouse to steer the paddle and break all the bricks.">
+                Your browser does not support the HTML canvas element.
+            </canvas>
+
+            <div id="overlay" class="overlay" aria-hidden="true" inert>
+                <div class="overlay-card">
+                    <p id="overlayKicker" class="overlay-kicker">Final Score</p>
+                    <h2 id="overlayTitle" class="overlay-title">Game Over</h2>
+                    <p id="overlayMessage" class="overlay-message"></p>
+                    <button id="playAgainBtn" class="overlay-button" type="button" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+                        <span>Play Again</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="controls-bar">
+            <div class="controls-info">
+                <span class="hint-chip">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg>
+                    <span id="controlChipLabel">Mouse</span>
+                </span>
+                <span id="controlInstruction">Move to steer the paddle</span>
+                <span class="hint-separator" aria-hidden="true"></span>
+                <span class="hint-secondary">Break every brick to level up</span>
+            </div>
+            <button id="restartBtn" class="restart-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+                <span>Restart Game</span>
+            </button>
+        </footer>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
